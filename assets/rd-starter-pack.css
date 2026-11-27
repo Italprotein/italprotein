@@ -33,3 +33,10 @@
 .rd-evaluation .rd-company h4{margin:0;font-size:1.1rem;color:#14243d}
 .rd-evaluation .rd-company p{margin:5px 0 0;font-size:.85rem;color:#52627b}
 @media(max-width:680px){.rd-starter .rd-top{grid-template-columns:1fr}.rd-starter .rd-photo{max-width:220px}.rd-starter .rd-benefits{grid-template-columns:1fr;gap:17px}.rd-starter .rd-included{margin-top:32px}.rd-evaluation .rd-company-grid{grid-template-columns:1fr}}
+
+/* A concise, inline B2B mention in the storefront hero. */
+.hero-rd-mention{margin:16px 0 12px;padding:12px 0 12px 14px;border-left:3px solid #225aa5;color:#14243d;max-width:650px}
+.hero-rd-mention p{font-size:.92rem;line-height:1.45;margin:0 0 3px}
+.hero-rd-mention p:first-child{font-size:1rem}
+.hero-rd-mention p:last-child{margin:0;color:#46566b}
+.hero-rd-mention strong{color:#14243d;font-weight:750}

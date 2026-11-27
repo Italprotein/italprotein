@@ -1,102 +1,93 @@
-/* Keep all three banner rails seamless: two identical runs, each wider
-   than the visible window, animated continuously with CSS rather than a
-   stepped JavaScript carousel. The original cards remain intact. */
+/* Measured, seamless marquee loops; every moving group has enough content
+   to cover the complete visible rail, including on wide monitors. */
 (() => {
   "use strict";
-
-  const rails = [
-    {windowSelector: ".announcement-marquee .marquee-window", track: ".marquee-track", group: ".marquee-group", pixelsPerSecond: 54},
-    {windowSelector: ".network-section .network-rail", track: ".network-track", group: ".network-group", pixelsPerSecond: 43},
-    {windowSelector: ".network-section .research-rail", track: ".research-track", group: ".research-group", pixelsPerSecond: 45}
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const configs = [
+    [".announcement-marquee .marquee-window",".marquee-track",".marquee-group",54],
+    [".network-rail",".network-track",".network-group",43],
+    [".research-rail",".research-track",".research-group",45],
+    [".nda-name-rail",".nda-name-track",".nda-name-group",43]
   ];
-
-  rails.forEach(config => {
-    const viewport = document.querySelector(config.windowSelector);
-    if (!viewport) return;
-    const track = viewport.querySelector(config.track);
-    if (!track) return;
-    const groups = Array.from(track.children).filter(node => node.matches(config.group));
-    if (groups.length !== 2) return;
-
-    const sourceCards = Array.from(groups[0].children).map(child => child.cloneNode(true));
-    if (!sourceCards.length) return;
-
-    // Fixed palette for each original application, independent of its position.
-    if (config.group === ".research-group") {
-      groups.forEach(group => {
-        Array.from(group.children).forEach((card, index) => {
-          card.setAttribute("data-tone", String(index % 3));
-        });
-      });
-      sourceCards.forEach((card, index) => card.setAttribute("data-tone", String(index % 3)));
+  function start(viewport, trackSelector, groupSelector, speed) {
+    let track = viewport.querySelector(trackSelector);
+    // The dynamically created NDA rail has groups directly inside its viewport.
+    if (!track && groupSelector === ".nda-name-group") {
+      const groups = Array.from(viewport.children).filter(el => el.matches(groupSelector));
+      if (!groups.length) return;
+      track = document.createElement("div");
+      track.className = "nda-name-track";
+      viewport.appendChild(track);
+      groups.forEach(el => track.appendChild(el));
     }
-
-    let lastWidth = 0;
-    let queued = false;
-
-    const build = () => {
-      queued = false;
-      const viewportWidth = viewport.getBoundingClientRect().width;
-      if (viewportWidth <= 0 || Math.abs(viewportWidth - lastWidth) < 0.75) return;
-      lastWidth = viewportWidth;
-
-      // Start from the two original identical groups, remove only our clones.
-      for (const group of groups) {
-        group.querySelectorAll("[data-seamless-copy]").forEach(node => node.remove());
-      }
-
-      const sampleWidth = sourceCards[0].getBoundingClientRect().width || 80;
-      const minimumWidth = viewportWidth + Math.min(480, sampleWidth + 32);
-      let repetitions = 0;
-
-      // Expand BOTH groups in exactly the same order. This guarantees that
-      // translating by 50% of the two-group track can never expose empty space.
-      while (groups[0].getBoundingClientRect().width < minimumWidth && repetitions < 24) {
-        groups.forEach(group => {
-          const fragment = document.createDocumentFragment();
-          sourceCards.forEach(item => {
-            const clone = item.cloneNode(true);
-            clone.setAttribute("data-seamless-copy", "");
-            clone.setAttribute("aria-hidden", "true");
-            clone.inert = true;
-            clone.querySelectorAll("img").forEach(img => { img.loading = "eager"; });
-            fragment.appendChild(clone);
-          });
-          group.appendChild(fragment);
-        });
-        repetitions++;
-      }
-
-      const firstWidth = groups[0].getBoundingClientRect().width;
-      const secondWidth = groups[1].getBoundingClientRect().width;
-      // Maintain a readable linear speed on both small and large screens.
-      const seconds = Math.max(20, firstWidth / config.pixelsPerSecond);
-      track.style.setProperty("--marquee-seconds", seconds.toFixed(2) + "s");
-
-      // Restart the CSS loop after sizes change; no content is ever removed
-      // from the visible strip during an ordinary rotation.
-      track.style.setProperty("animation", "none", "important");
+    if (!track || track.dataset.loopReady) return;
+    const groups = Array.from(track.children).filter(el => el.matches(groupSelector));
+    const first = groups[0];
+    if (!first || !first.children.length) return;
+    const originals = Array.from(first.children).filter(el=>!el.hasAttribute("data-seamless-copy"));
+    if (!originals.length) return;
+    if (groupSelector === ".research-group") originals.forEach((el,i)=>el.dataset.tone=String(i%3));
+    track.dataset.loopReady = "true";
+    viewport.dataset.loopViewport = "true";
+    first.dataset.loopGroup = "true";
+    first.removeAttribute("aria-hidden");
+    first.inert = false;
+    groups.slice(1).forEach(el=>el.remove());
+    // Eager loading avoids logos appearing late on already-moving cards.
+    originals.forEach(el=>el.querySelectorAll("img").forEach(img=>img.loading="eager"));
+    let queued = false, lastWidth = -1;
+    function copy(el) {
+      const node=el.cloneNode(true);
+      node.dataset.seamlessCopy="";
+      node.setAttribute("aria-hidden","true");
+      node.inert=true;
+      node.removeAttribute("id");
+      node.querySelectorAll("[id]").forEach(n=>n.removeAttribute("id"));
+      node.querySelectorAll("img").forEach(img=>img.loading="eager");
+      return node;
+    }
+    function rebuild(force=false) {
+      queued=false;
+      const width=viewport.clientWidth;
+      if(width<=0 || (!force && Math.abs(width-lastWidth)<1))return;
+      lastWidth=width;
+      track.style.animation="none";
+      track.querySelectorAll("[data-loop-duplicate]").forEach(el=>el.remove());
+      first.querySelectorAll("[data-seamless-copy]").forEach(el=>el.remove());
+      if(reduced.matches){track.style.removeProperty("--loop-distance");return;}
+      let groupWidth=first.getBoundingClientRect().width;
+      if(groupWidth<=0){lastWidth=-1;return;}
+      // Add full runs, not partial runs. The trailing group spacing is included.
+      const repeats=Math.max(1,Math.ceil((width+48)/groupWidth));
+      for(let n=1;n<repeats;n++)originals.forEach(el=>first.appendChild(copy(el)));
+      const second=first.cloneNode(true);
+      second.dataset.loopDuplicate="";
+      second.setAttribute("aria-hidden","true");
+      second.inert=true;
+      second.removeAttribute("id");
+      second.querySelectorAll("[id]").forEach(n=>n.removeAttribute("id"));
+      track.appendChild(second);
+      // Measure actual distance between group starts, not an assumed percentage.
+      const distance=second.getBoundingClientRect().left-first.getBoundingClientRect().left;
+      if(distance<=0){lastWidth=-1;return;}
+      track.style.setProperty("--loop-distance",distance+"px");
+      track.style.setProperty("--loop-duration",Math.max(8,distance/speed)+"s");
       void track.offsetWidth;
       track.style.removeProperty("animation");
-
-      if (Math.abs(firstWidth - secondWidth) > 1) {
-        // A difference would break the seamless midpoint. The two groups
-        // have identical items and styles; report in console for QA only.
-        console.warn("Carousel group width mismatch", config.group, firstWidth, secondWidth);
-      }
-    };
-
-    const schedule = () => {
-      if (queued) return;
-      queued = true;
-      window.requestAnimationFrame(build);
-    };
-
-    schedule();
-    if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(viewport);
-    else window.addEventListener("resize", schedule, {passive: true});
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {lastWidth = 0; schedule();});
     }
-  });
+    function schedule(force=false){
+      if(queued)return;
+      queued=true;requestAnimationFrame(()=>rebuild(force));
+    }
+    rebuild(true);
+    if("ResizeObserver" in window)new ResizeObserver(()=>schedule()).observe(viewport);
+    else addEventListener("resize",()=>schedule(),{passive:true});
+    if(document.fonts?.ready)document.fonts.ready.then(()=>schedule(true));
+    if(reduced.addEventListener)reduced.addEventListener("change",()=>schedule(true));
+    else reduced.addListener(()=>schedule(true));
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)schedule(true);});
+  }
+  function init(){configs.forEach(([v,t,g,s])=>document.querySelectorAll(v).forEach(el=>start(el,t,g,s)));}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});
+  else init();
 })();

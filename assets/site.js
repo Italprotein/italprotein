@@ -7,8 +7,8 @@ var words={
 }[lang];
 var products={
  '0':{it:'Proamina® — Barattolo 1 kg',en:'Proamina® — 1 kg jar',price:50,shippingIt:'Inclusa',shippingEn:'Included'},
- '1':{it:'Proamina® — Busta richiudibile 200 g',en:'Proamina® — 200 g resealable pouch',price:10,shippingIt:'Esclusa',shippingEn:'Excluded'},
- '2':{it:'Proamina® — Confezione 100 bustine da 5 g',en:'Proamina® — Box of 100 sachets of 5 g',price:25,shippingIt:'Da confermare',shippingEn:'To be confirmed'}
+ '1':{it:'Proamina® — Busta richiudibile 200 g',en:'Proamina® — 200 g resealable pouch',price:20,shippingIt:'Esclusa',shippingEn:'Excluded'},
+ '2':{it:'Proamina® — Confezione 100 bustine da 5 g',en:'Proamina® — Box of 100 sachets of 5 g',price:35,shippingIt:'Da confermare',shippingEn:'To be confirmed'}
 };
 var storageKey='proamina-preorder-v3';
 var cart={};
@@ -96,7 +96,7 @@ render();
 (function(){
  'use strict';
  var lang=document.body.dataset.lang==='en'?'en':'it';
- var labels=lang==='it'?[['Barattolo 1 kg','€50','Spedizione inclusa'],['Busta 200 g','€10','Spedizione esclusa'],['100 bustine da 5 g','€25','Spedizione da confermare']]:[['1 kg jar','€50','Shipping included'],['200 g pouch','€10','Shipping excluded'],['100 × 5 g sachets','€25','Shipping to be confirmed']];
+ var labels=lang==='it'?[['Barattolo 1 kg','€50','Spedizione inclusa'],['Busta 200 g','€20','Spedizione esclusa'],['100 bustine da 5 g','€35','Spedizione da confermare']]:[['1 kg jar','€50','Shipping included'],['200 g pouch','€20','Shipping excluded'],['100 × 5 g sachets','€35','Shipping to be confirmed']];
  var cards=Array.prototype.slice.call(document.querySelectorAll('[data-select-product]'));
  var action=document.getElementById('quickAddButton');
  var dock=document.getElementById('mobilePreorderDock');
