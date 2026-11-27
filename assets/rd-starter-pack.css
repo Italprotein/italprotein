@@ -1,0 +1,35 @@
+/* Proamina R&D Starter Pack – adapted from the approved commercial PDF */
+.rd-starter{background:#fff;color:#14243d;padding:clamp(48px,7vw,100px) 0;scroll-margin-top:96px}
+.rd-starter *{box-sizing:border-box}
+.rd-starter .rd-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,80px);align-items:center}
+.rd-starter .rd-brand{display:block;width:min(210px,60%);height:auto;margin-bottom:28px}
+.rd-starter h2{font-size:clamp(2rem,5vw,4.6rem);font-weight:800;line-height:1.13;letter-spacing:-.045em;margin:0 0 25px;color:#14243d}
+.rd-starter h2 span{background:#ffe94f;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 .1em;display:inline}
+.rd-starter .rd-quantity{font-size:clamp(4rem,9vw,7.5rem);font-weight:850;line-height:1;letter-spacing:-.07em;color:#225aa5;margin:0}
+.rd-starter .rd-units{font-weight:750;margin:6px 0 14px}
+.rd-starter .rd-desc{max-width:34ch;line-height:1.5;color:#46566b;font-size:1.1rem}
+.rd-starter .rd-prices{display:flex;gap:clamp(28px,5vw,64px);flex-wrap:wrap;margin:28px 0 12px}
+.rd-starter .rd-price strong{display:block;font-size:clamp(2.25rem,4.5vw,3.6rem);font-weight:800;line-height:1;letter-spacing:-.05em}
+.rd-starter .rd-price span{color:#52627b;font-size:.85rem;font-weight:700}
+.rd-starter .rd-shipping{font-weight:750;color:#225aa5;margin:0 0 4px}
+.rd-starter .rd-moq{font-size:.9rem;color:#46566b;margin:0}
+.rd-starter .rd-photo{display:block;width:100%;max-width:360px;margin:auto;height:auto;object-fit:contain}
+.rd-starter .rd-included{margin:44px 0 24px;font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;letter-spacing:-.025em}
+.rd-starter .rd-benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 44px;list-style:none;margin:0;padding:0}
+.rd-starter .rd-benefits li{display:grid;grid-template-columns:35px 1fr;gap:13px;align-items:start}
+.rd-starter .rd-benefits svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:#14243d}
+.rd-starter .rd-benefits strong{font-size:1.05rem;display:block;line-height:1.3}
+.rd-starter .rd-benefits li:first-child strong{color:#225aa5}
+.rd-starter .rd-benefits p{font-size:.95rem;color:#46566b;line-height:1.45;margin:3px 0 0}
+.rd-starter .rd-cta{display:inline-block;background:#225aa5;color:#fff;font-weight:750;padding:15px 25px;text-decoration:none;margin-top:34px;border-radius:4px}
+.rd-starter .rd-cta:hover,.rd-starter .rd-cta:focus-visible{background:#14243d;color:#fff}
+.rd-starter .rd-terms{max-width:80ch;color:#52627b;font-size:.8rem;line-height:1.55;margin:14px 0 0}
+.rd-evaluation{padding-top:36px;padding-bottom:28px}
+.rd-evaluation h3{font-size:clamp(1.5rem,3vw,2.4rem);letter-spacing:-.035em;margin:0 0 8px}
+.rd-evaluation .rd-note{max-width:70ch;color:#525e6b;margin:0 0 20px;line-height:1.5}
+.rd-evaluation .rd-company-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,260px));gap:16px}
+.rd-evaluation .rd-company{background:#fff;border:1px solid #e3e7eb;padding:22px;text-align:center;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:150px}
+.rd-evaluation .rd-company img{max-width:150px;max-height:56px;object-fit:contain;width:auto;height:auto;margin-bottom:14px}
+.rd-evaluation .rd-company h4{margin:0;font-size:1.1rem;color:#14243d}
+.rd-evaluation .rd-company p{margin:5px 0 0;font-size:.85rem;color:#52627b}
+@media(max-width:680px){.rd-starter .rd-top{grid-template-columns:1fr}.rd-starter .rd-photo{max-width:220px}.rd-starter .rd-benefits{grid-template-columns:1fr;gap:17px}.rd-starter .rd-included{margin-top:32px}.rd-evaluation .rd-company-grid{grid-template-columns:1fr}}
