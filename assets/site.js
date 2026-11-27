@@ -6,7 +6,7 @@ var words={
  en:{empty:'No formats selected yet.',emptyHint:'Select one or more formats to prepare your preorder.',qty:'Quantity',remove:'Remove',name:'Full name',email:'Email address',note:'Notes (optional)',send:'Prepare preorder email ↗',explain:'Your email app will open with all preorder details. No payment is charged automatically: Italprotein will confirm availability, shipping and payment terms by email.',required:'Enter a valid name and email address to continue.',added:'Added to preorder',subject:'Proamina® preorder — confirmation request',intro:'Hello Italprotein,\nI would like to place a preorder for the following products:',closing:'I confirm that I have read the prices shown on the site and the estimated arrival time of about 1 month. Please confirm availability, shipping and payment terms.\n\nThank you.',fieldName:'Name',fieldEmail:'Email',fieldNotes:'Notes',fallback:'If your email app does not open, write to ad@italprotein.com and paste this preorder summary.',shipping:'Shipping',subtotal:'Line total',estimatedTotal:'Products subtotal',priceNote:'Price',shippingFootnote:'Any shipping costs not included will be confirmed by Italprotein. Pay only after your preorder is confirmed.'}
 }[lang];
 var products={
- '0':{it:'Proamina® — Barattolo 1 kg',en:'Proamina® — 1 kg jar',price:50,shippingIt:'Inclusa',shippingEn:'Included'},
+ '0':{it:'Proamina® — Barattolo 1 kg',en:'Proamina® — 1 kg jar',price:55,shippingIt:'Inclusa',shippingEn:'Included'},
  '1':{it:'Proamina® — Busta richiudibile 200 g',en:'Proamina® — 200 g resealable pouch',price:20,shippingIt:'Esclusa',shippingEn:'Excluded'},
  '2':{it:'Proamina® — Confezione 100 bustine da 5 g',en:'Proamina® — Box of 100 sachets of 5 g',price:35,shippingIt:'Da confermare',shippingEn:'To be confirmed'}
 };
@@ -96,7 +96,7 @@ render();
 (function(){
  'use strict';
  var lang=document.body.dataset.lang==='en'?'en':'it';
- var labels=lang==='it'?[['Barattolo 1 kg','€50','Spedizione inclusa'],['Busta 200 g','€20','Spedizione esclusa'],['100 bustine da 5 g','€35','Spedizione da confermare']]:[['1 kg jar','€50','Shipping included'],['200 g pouch','€20','Shipping excluded'],['100 × 5 g sachets','€35','Shipping to be confirmed']];
+ var labels=lang==='it'?[['Barattolo 1 kg','€55','Spedizione inclusa'],['Busta 200 g','€20','Spedizione esclusa'],['100 bustine da 5 g','€35','Spedizione da confermare']]:[['1 kg jar','€55','Shipping included'],['200 g pouch','€20','Shipping excluded'],['100 × 5 g sachets','€35','Shipping to be confirmed']];
  var cards=Array.prototype.slice.call(document.querySelectorAll('[data-select-product]'));
  var action=document.getElementById('quickAddButton');
  var dock=document.getElementById('mobilePreorderDock');
