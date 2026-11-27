@@ -178,15 +178,15 @@
 
 /* One measured track animation, overriding all previous independent group loops. */
 [data-loop-viewport="true"]{overflow:hidden!important}
-[data-loop-ready="true"]{display:flex!important;width:max-content!important;max-width:none!important;gap:0!important;flex-wrap:nowrap!important;animation:italprotein-seamless-loop var(--loop-duration,30s) linear infinite!important;animation-play-state:running!important;transition:none!important;will-change:transform}
-[data-loop-ready="true"][style*="animation: none"]{animation:none!important;transform:none!important}
-[data-loop-ready="true"]>[data-loop-group="true"]{display:flex!important;flex:0 0 auto!important;width:max-content!important;max-width:none!important;animation:none!important;transform:none!important;transition:none!important;box-sizing:border-box}
-[data-loop-ready="true"]>[data-loop-group="true"]>*{flex:0 0 auto!important}
+:is(#main,.announcement-marquee) [data-loop-ready="true"]{display:flex!important;width:max-content!important;max-width:none!important;gap:0!important;flex-wrap:nowrap!important;animation:italprotein-seamless-loop var(--loop-duration,30s) linear infinite!important;animation-play-state:running!important;transition:none!important;will-change:transform}
+:is(#main,.announcement-marquee) [data-loop-ready="true"][style*="animation: none"]{animation:none!important;transform:none!important}
+:is(#main,.announcement-marquee) [data-loop-ready="true"]>[data-loop-group="true"]{display:flex!important;flex:0 0 auto!important;width:max-content!important;max-width:none!important;animation:none!important;transform:none!important;transition:none!important;box-sizing:border-box}
+:is(#main,.announcement-marquee) [data-loop-ready="true"]>[data-loop-group="true"]>*{flex:0 0 auto!important}
 .announcement-marquee [data-loop-group="true"]{padding-right:44px!important}
 .nda-name-rail[data-loop-viewport="true"]{display:block!important}
-@keyframes italprotein-seamless-loop{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(-1 * var(--loop-distance,0px)),0,0)}}
+@keyframes italprotein-seamless-loop{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(0px - var(--loop-distance,0px)),0,0)}}
 @media(prefers-reduced-motion:reduce){
-[data-loop-ready="true"]{animation:none!important;transform:none!important;will-change:auto!important}
-[data-loop-ready="true"]>[data-loop-duplicate], [data-loop-ready="true"] [data-seamless-copy]{display:none!important}
+:is(#main,.announcement-marquee) [data-loop-ready="true"]{animation:none!important;transform:none!important;will-change:auto!important}
+:is(#main,.announcement-marquee) [data-loop-ready="true"]>[data-loop-duplicate], :is(#main,.announcement-marquee) [data-loop-ready="true"] [data-seamless-copy]{display:none!important}
 [data-loop-viewport="true"]{overflow-x:auto!important}
 }

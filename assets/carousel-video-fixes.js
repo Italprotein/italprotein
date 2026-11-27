@@ -35,7 +35,7 @@
     groups.slice(1).forEach(el=>el.remove());
     // Eager loading avoids logos appearing late on already-moving cards.
     originals.forEach(el=>el.querySelectorAll("img").forEach(img=>img.loading="eager"));
-    let queued = false, lastWidth = -1;
+    let queued = false, needsForce = false, lastWidth = -1;
     function copy(el) {
       const node=el.cloneNode(true);
       node.dataset.seamlessCopy="";
@@ -51,7 +51,7 @@
       const width=viewport.clientWidth;
       if(width<=0 || (!force && Math.abs(width-lastWidth)<1))return;
       lastWidth=width;
-      track.style.animation="none";
+      track.style.setProperty("animation","none","important");
       track.querySelectorAll("[data-loop-duplicate]").forEach(el=>el.remove());
       first.querySelectorAll("[data-seamless-copy]").forEach(el=>el.remove());
       if(reduced.matches){track.style.removeProperty("--loop-distance");return;}
@@ -76,8 +76,9 @@
       track.style.removeProperty("animation");
     }
     function schedule(force=false){
+      needsForce=needsForce||force;
       if(queued)return;
-      queued=true;requestAnimationFrame(()=>rebuild(force));
+      queued=true;requestAnimationFrame(()=>{const f=needsForce;needsForce=false;rebuild(f);});
     }
     rebuild(true);
     if("ResizeObserver" in window)new ResizeObserver(()=>schedule()).observe(viewport);
