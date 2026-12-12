@@ -122,3 +122,109 @@ body{background:#fff;color:#161716}
   .about-italprotein .about-action-primary{width:100%}
   .about-italprotein .about-action-link{margin-top:7px}
 }
+
+
+/* UI UX Pro Max review (2026-12-12).
+   Reference: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+   Preserve approved pricing, copy, motion loops, and purchasing logic. */
+:root{
+  --itp-focus:#285b2c;
+  --itp-text:#181c18;
+  --itp-muted:#4f584d;
+  --itp-border:#dce1d7;
+  --itp-radius:8px;
+  --itp-space:clamp(48px,6vw,92px);
+}
+html{scroll-padding-bottom:100px}
+body{font-size:16px;line-height:1.6}
+:where(main,header,footer) :is(button,a[href],summary,input,select,textarea):focus-visible{
+  outline:3px solid var(--itp-focus);outline-offset:3px;
+}
+:is(.industry-research,.business,.announcement-marquee) :is(a[href],button):focus-visible{
+  outline-color:#d3fd65;
+}
+:is(button,.btn-primary,.btn-outline,.add-btn,summary){touch-action:manipulation}
+.site-header .header-actions{gap:8px}
+.site-header :is(.cart-trigger,.lang-link,.menu-toggle){min-height:44px;min-width:44px}
+.site-header .lang-link{display:inline-flex;align-items:center;justify-content:center}
+.site-header .nav-list a{min-height:44px;display:flex;align-items:center;white-space:normal}
+.hero .hero-copy{min-width:0}
+.hero .hero-copy h1{max-width:16ch;font-size:clamp(42px,4.2vw,68px);line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+.hero .hero-desc{font-size:clamp(16px,1.15vw,18px);line-height:1.6;max-width:57ch;margin-bottom:20px}
+.hero .hero-copy .eyebrow{font-size:12px;letter-spacing:.07em;margin-bottom:12px}
+.hero .hero-brand-identity{gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.hero .hero-brand-identity span{font-size:13px;line-height:1.45}
+.hero .hero-price-grid{gap:10px;width:100%;margin-top:0}
+.hero .hero-price-card{position:relative;min-height:104px;padding:13px 12px;border-radius:var(--itp-radius);justify-content:flex-start;overflow-wrap:anywhere;transition:background-color .18s,border-color .18s}
+.hero .hero-price-card strong{font-size:13px;line-height:1.3;padding-right:15px}
+.hero .hero-price-card span{font-size:clamp(23px,2.1vw,30px);font-variant-numeric:tabular-nums;line-height:1.15}
+.hero .hero-price-card small{font-size:12px;line-height:1.4}
+.hero .hero-price-card[aria-pressed="true"]::after{content:"✓";position:absolute;top:10px;right:9px;color:#285b2c;font-size:15px;line-height:1;margin:0;display:block}
+.hero .hero-price-card:hover{transform:none}
+.hero .hero-choice-cta{gap:12px;margin:16px 0 8px;align-items:stretch}
+.hero .hero-choice-current{justify-content:center}
+.hero .hero-choice-current strong{white-space:normal;font-size:15px}
+.hero .hero-choice-current :is(span,small){font-size:12px}
+.hero .quick-add-btn{min-height:48px;line-height:1.35;border-radius:var(--itp-radius)}
+.hero .cta-row{gap:10px;flex-wrap:wrap}
+.hero .cta-row :is(.btn-primary,.btn-outline){min-height:44px;border-radius:var(--itp-radius);font-size:14px;line-height:1.35;white-space:normal}
+.hero .cta-row .btn-primary{background:#fff!important;color:var(--itp-text)!important;border-color:var(--itp-border)!important}
+.hero .cta-row .btn-primary:hover{background:#f0f3eb!important;color:var(--itp-text)!important}
+.hero .hero-trust,.hero .hero-note{font-size:13px;line-height:1.5;letter-spacing:0}
+.hero .hero-note{margin-top:8px}
+.hero .hero-hq .hero-scene-stamp{font-size:12px;line-height:1.35;max-width:calc(100% - 24px)}
+.about-italprotein h2{max-width:18ch;letter-spacing:-.045em;text-wrap:balance}
+.about-italprotein h2 span{background:none;color:inherit}
+.about-italprotein .about-info-card{border:0;border-top:1px solid var(--itp-border);border-radius:0;box-shadow:none;padding:26px 0;background:transparent}
+.about-italprotein .about-info-card.about-product-card{background:transparent;border-color:var(--itp-border)}
+.about-italprotein .about-card-meta{font-size:12px;letter-spacing:.06em;color:var(--itp-muted)}
+.about-italprotein .about-card-meta span:last-child{display:none}
+.about-italprotein .about-info-card h3{margin:12px 0;font-size:clamp(25px,2.5vw,36px);letter-spacing:-.035em}
+.about-italprotein .about-card-tag{border-radius:4px;padding:7px 10px;font-size:12px}
+.about-italprotein .about-info-card .about-card-small{font-size:14px;color:var(--itp-muted)}
+.about-italprotein .about-actions :is(a){min-height:44px;display:inline-flex;align-items:center}
+.about-italprotein .about-action-primary{font-size:14px}
+.section .section-head h2{max-width:22ch;text-wrap:balance;letter-spacing:-.04em}
+#prodotti .product-grid{gap:clamp(14px,2vw,28px)}
+#prodotti .product{border-radius:var(--itp-radius);overflow:hidden}
+#prodotti .product:hover{box-shadow:none}
+#prodotti .product-info{padding:clamp(18px,2vw,28px)}
+#prodotti .product-info h3{letter-spacing:-.035em}
+#prodotti .product .add-btn{min-height:48px}
+#prodotti .price-main{font-variant-numeric:tabular-nums}
+#faq summary{min-height:48px;line-height:1.5}
+@media(min-width:901px){
+  .hero .wrap.hero-grid{grid-template-columns:minmax(0,53%) minmax(0,47%);min-height:0}
+  .hero .hero-copy{padding-top:clamp(38px,4.5vw,66px);padding-bottom:clamp(38px,4.5vw,66px)}
+  .hero .hero-product-scene.hero-hq{min-height:100%}
+}
+@media(max-width:900px){
+  .hero .wrap.hero-grid{min-height:0}
+  .hero .hero-copy{padding:36px 24px 30px}
+  .hero .hero-copy h1{font-size:clamp(36px,7vw,56px);max-width:18ch}
+  .hero .hero-product-scene.hero-hq{min-height:0;aspect-ratio:16/10;width:100%}
+  .hero .hero-hq-image{object-position:center}
+  .about-italprotein .about-italprotein-cards{gap:20px}
+}
+@media(max-width:560px){
+  .hero .hero-copy{padding:30px 20px 24px}
+  .hero .hero-copy h1{font-size:clamp(33px,8.5vw,46px);margin-bottom:14px}
+  .hero .hero-price-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .hero .hero-price-card:last-child{grid-column:1/-1}
+  .hero .hero-price-card{min-height:90px;padding:11px 12px}
+  .hero .hero-price-card strong{font-size:13px}
+  .hero .hero-price-card span{font-size:25px}
+  .hero .hero-price-card small{font-size:12px}
+  .hero .hero-choice-cta{flex-direction:column;align-items:stretch}
+  .hero .quick-add-btn{width:100%}
+  .hero .cta-row>*{flex:1 1 100%;justify-content:space-between}
+  .hero .hero-product-scene.hero-hq{aspect-ratio:4/3;min-height:0}
+  .about-italprotein .about-action-primary{width:100%}
+  .about-italprotein .about-italprotein-cards{grid-template-columns:1fr}
+  .site-header .header-actions{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .hero .hero-price-card,.hero .quick-add-btn{transition:none!important}
+  .hero .hero-price-card:hover{transform:none}
+}
