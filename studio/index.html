@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proamina® Formulation Studio | Italprotein</title>
+<title>Proamina® Formulation Lab | Italprotein</title>
 <meta name="author" content="Simone Coletta, Business Developer @ Italprotein">
 <meta property="og:site_name" content="Italprotein">
-<meta property="og:title" content="Proamina® Formulation Studio">
+<meta property="og:title" content="Proamina® Formulation Lab">
 <meta property="og:description" content="Compare recipes, adjust your batch and explore the results with Proamina®.">
 <meta name="description" content="Explore and compare food formulations with Proamina®.">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="referrer" content="no-referrer">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="style.css?v=6">
 <style>#notice{max-width:440px;margin:36vh auto 0;padding:24px;text-align:center;text-wrap:balance;color:#525255}#notice strong{display:block;color:#1b1b1d;font-size:23px;margin-bottom:12px;letter-spacing:-.04em}#notice a{display:block;margin-top:15px;color:#096848}</style>
 </head>
-<body><main id="main"><div id="notice" role="status"><strong>Proamina® Formulation Studio</strong><span>Opening studio…</span><noscript> Please enable JavaScript to open the simulator.</noscript></div></main>
+<body><main id="main"><div id="notice" role="status"><strong>Proamina® Formulation Lab</strong><span>Opening the simulator…</span><noscript> Please enable JavaScript to open the simulator.</noscript></div></main>
 <dialog id="dialog" aria-labelledby="modalName"></dialog>
 <div id="toast" role="status"></div>
 <div id="printing"></div>
@@ -32,7 +32,7 @@ if(!/^[a-zA-Z0-9]{22}$/.test(code)){
  start().catch(error=>{
   if(error.name==='OperationError'||error.name==='InvalidCharacterError')notice.textContent=instruction
   else{
-   notice.textContent='The studio could not load. Check your connection and try again in an up-to-date browser.'
+   notice.textContent='The simulator could not load. Check your connection and try again in an up-to-date browser.'
    const retry=document.createElement('a')
    retry.textContent='Try again'
    retry.href=location.href
@@ -53,7 +53,7 @@ async function start(){
   const data=new Uint8Array(await response.arrayBuffer())
   return crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12),additionalData:bytes.encode(label)},key,data.subarray(12))
  }
- const {modules,media}=JSON.parse(new TextDecoder().decode(await read('b7e53f218a04d798.bin','studio')))
+ const {modules,media}=JSON.parse(new TextDecoder().decode(await read('ebbbd3137d19fd5c.bin','studio')))
  const photos=new Map()
  async function photo(id){
   const {type,pieces}=media[id]
