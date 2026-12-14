@@ -13,24 +13,24 @@
 <link rel="preload" href="400Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="700Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css?v=6">
-<style>#notice{max-width:440px;margin:36vh auto 0;padding:24px;text-align:center;text-wrap:balance;color:#525255}#notice strong{display:block;color:#1b1b1d;font-size:23px;margin-bottom:12px;letter-spacing:-.04em}#notice a{display:block;margin-top:15px;color:#096848}</style>
+<style>#notice{max-width:440px;margin:36vh auto 0;padding:24px;text-align:center;text-wrap:balance;color:#525255}#notice strong:not([hidden]){display:block;color:#1b1b1d;font-size:23px;margin-bottom:12px;letter-spacing:-.04em}#notice a{display:block;margin-top:15px;color:#096848}</style>
 </head>
-<body><main id="main"><div id="notice" role="status"><strong>Proamina® Formulation Lab</strong><span>Opening the simulator…</span><noscript> Please enable JavaScript to open the simulator.</noscript></div></main>
+<body><main id="main"><div id="notice" role="status"><strong hidden>Proamina® Formulation Lab</strong><span></span><noscript> Please enable JavaScript to continue.</noscript></div></main>
 <dialog id="dialog" aria-labelledby="modalName"></dialog>
 <div id="toast" role="status"></div>
 <div id="printing"></div>
 <script type="module">
 const code=location.hash.slice(1).split('/')[0]
 const notice=document.querySelector('#notice span')
-const instruction='Open the full link shared with you by Italprotein, including the part after the # sign.'
+const returnHome=()=>location.replace('/')
 window.addEventListener('hashchange',()=>{
  if(location.hash.slice(1).split('/')[0]!==code)location.reload()
 })
 if(!/^[a-zA-Z0-9]{22}$/.test(code)){
- notice.textContent=instruction
+ returnHome()
 }else{
  start().catch(error=>{
-  if(error.name==='OperationError'||error.name==='InvalidCharacterError')notice.textContent=instruction
+  if(error.name==='OperationError'||error.name==='InvalidCharacterError')returnHome()
   else{
    notice.textContent='The simulator could not load. Check your connection and try again in an up-to-date browser.'
    const retry=document.createElement('a')
@@ -43,7 +43,7 @@ if(!/^[a-zA-Z0-9]{22}$/.test(code)){
 }
 async function start(){
  const raw=Uint8Array.from(atob(code+'=='),c=>c.charCodeAt(0))
- if(btoa(String.fromCharCode(...raw)).slice(0,22)!==code){notice.textContent=instruction;return}
+ if(btoa(String.fromCharCode(...raw)).slice(0,22)!==code){returnHome();return}
  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
  const bytes=new TextEncoder()
  async function read(file,label){
@@ -54,6 +54,7 @@ async function start(){
   return crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12),additionalData:bytes.encode(label)},key,data.subarray(12))
  }
  const {modules,media}=JSON.parse(new TextDecoder().decode(await read('ebbbd3137d19fd5c.bin','studio')))
+ notice.previousElementSibling.hidden=false
  const photos=new Map()
  async function photo(id){
   const {type,pieces}=media[id]
