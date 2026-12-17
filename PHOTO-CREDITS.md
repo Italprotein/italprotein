@@ -1,6 +1,10 @@
 # Fotografie di ambientazione
 
-Le immagini di sfondo sono fotografie esistenti pubblicate su Unsplash con licenza Unsplash (uso commerciale consentito). Le foto non mostrano Proamina® né clienti, produttori o test con Proamina®.
+Le immagini di apertura, le ricette, le confezioni ambientate, i portici, il laboratorio, la spedizione e la scena finale sono illustrazioni generate con intelligenza artificiale. Per rappresentare le confezioni sono stati usati i materiali di riferimento di Italprotein.
+
+## Archivio
+
+Le fotografie delle precedenti edizioni sono state pubblicate su Unsplash con licenza Unsplash (uso commerciale consentito). Le foto non mostrano Proamina® né clienti, produttori o test con Proamina®.
 
 Licenza: https://unsplash.com/license
 

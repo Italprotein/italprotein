@@ -29,7 +29,77 @@
         reveal.unobserve(entry.target);
       }
     }, {threshold: .05});
-    document.querySelectorAll('.section-head, .hero-copy, .about-italprotein-lead, .lineup-artwork, .photo-story-content, .horeca-body, .detail-story-copy, .usage-grid, .business-grid').forEach(node => reveal.observe(node));
+    document.querySelectorAll('[data-enter]').forEach(node => reveal.observe(node));
+  }
+
+  // Standard links and visible articles also work without scripts.
+  const recipes = qs('.recipes');
+  if (recipes) {
+    const list = recipes.querySelector('.idea-tabs');
+    const tabs = Array.from(list.querySelectorAll('a'));
+    const articles = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+    let current = 0;
+    function select(i, focus = false) {
+      current = (i + articles.length) % articles.length;
+      tabs.forEach((tab, n) => {
+        const selected = n === current;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        articles[n].setAttribute('aria-hidden', String(!selected));
+        articles[n].inert = !selected;
+      });
+      if (focus) tabs[current].focus({preventScroll: true});
+    }
+    list.setAttribute('role','tablist');
+    tabs.forEach((tab, i) => {
+      tab.id = 'tab-' + tab.dataset.for;
+      tab.setAttribute('role','tab');
+      articles[i].setAttribute('role','tabpanel');
+      articles[i].setAttribute('aria-labelledby',tab.id);
+      tab.addEventListener('click', e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        select(i);
+      });
+      tab.addEventListener('keydown', e => {
+        const keys = {ArrowRight:i+1, ArrowLeft:i-1, Home:0, End:tabs.length-1, ' ':i};
+        if (!(e.key in keys)) return;
+        e.preventDefault();
+        select(keys[e.key],true);
+      });
+    });
+    function fromLink() {
+      const match = tabs.findIndex(tab => tab.hash === location.hash);
+      if (match >= 0) select(match);
+    }
+    select(0);
+    fromLink();
+    window.addEventListener('hashchange', fromLink);
+    recipes.classList.add('js-ready');
+    let touch;
+    recipes.addEventListener('pointerdown', e => {
+      if (e.isPrimary && e.pointerType === 'touch' && !e.target.closest('a')) touch = e;
+    });
+    recipes.addEventListener('pointercancel', () => {touch = null;});
+    recipes.addEventListener('pointerup', e => {
+      if (!touch || !e.isPrimary) return;
+      const x = e.clientX-touch.clientX, y = e.clientY-touch.clientY;
+      touch = null;
+      if (Math.abs(x) > Math.max(50, Math.abs(y)*1.5)) select(current+(x < 0 ? 1 : -1));
+    });
+  }
+  const pause = qs('.ticker-control');
+  if (pause) {
+    const partners = pause.closest('.partners');
+    const label = pause.textContent;
+    const visibility = () => {pause.hidden = reduce.matches;};
+    visibility();
+    if (reduce.addEventListener) reduce.addEventListener('change',visibility);
+    pause.addEventListener('click', () => {
+      const paused = partners.classList.toggle('paused');
+      pause.setAttribute('aria-pressed',String(paused));
+      pause.textContent = paused ? (en ? 'Resume scrolling' : 'Riprendi scorrimento') : label;
+    });
   }
 
   const cover = qs('.cover');
