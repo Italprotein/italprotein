@@ -124,7 +124,7 @@ render();
   var io=null;
   if(threshold&&'IntersectionObserver' in window){
    io=new IntersectionObserver(function(entries){
-    var show=!entries[0].isIntersecting;
+    var show=!entries[0].isIntersecting && entries[0].boundingClientRect.bottom <= 40;
     dock.classList.toggle('is-active',show);
    },{rootMargin:'-40px 0px 0px 0px',threshold:0});io.observe(threshold);
   }else{dock.classList.add('is-active');}

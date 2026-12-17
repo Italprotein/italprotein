@@ -55,7 +55,7 @@
     let visible = true;
     const clearVideo = () => scene.classList.remove("hero-video-playing");
     const tryPlay = () => {
-      if (reduced.matches || !visible || document.hidden) return;
+      if (reduced.matches || !visible || document.hidden || scene.classList.contains("user-paused")) return;
       video.play().then(() => {
         if (!video.paused && !reduced.matches) scene.classList.add("hero-video-playing");
       }).catch(clearVideo);
