@@ -53,7 +53,7 @@ async function start(){
   const data=new Uint8Array(await response.arrayBuffer())
   return crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12),additionalData:bytes.encode(label)},key,data.subarray(12))
  }
- const {modules,media}=JSON.parse(new TextDecoder().decode(await read('ebbbd3137d19fd5c.bin','studio')))
+ const {modules,media}=JSON.parse(new TextDecoder().decode(await read('26856bd7189189f1.bin','studio')))
  notice.previousElementSibling.hidden=false
  const photos=new Map()
  async function photo(id){
