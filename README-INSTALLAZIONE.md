@@ -8,11 +8,26 @@ Restyling statico e-commerce del sito www.italprotein.com, con catalogo, carrell
 2. Mantenere intatti `CNAME`, `favicon.ico` e gli altri file già presenti nel repository.
 3. Pubblicare tramite il meccanismo GitHub Pages già esistente. Verificare `/`, `/shop.html` e `/en-index.html` su desktop e mobile.
 
-## Stato commerciale
+## Pagamenti delle buste da 200 g
 
-Il carrello è **funzionante come preparazione della richiesta di acquisto**, non come checkout di pagamento. Quando il cliente clicca "Prepara la richiesta", viene aperta l'app email con i prodotti, quantità e recapiti. Non è un ordine confermato, non invia automaticamente il messaggio e non riceve pagamenti. Non vengono raccolti dati delle carte di credito. Gli articoli sono salvati temporaneamente nel browser (localStorage).
+Il sito statico usa Stripe Payment Links solo per la busta da 200 g. Il barattolo da 1 kg e la confezione da 100 bustine restano in preordine via email. Il cliente deve inviare il messaggio dal proprio programma di posta. Nei carrelli misti il riepilogo del preordine esclude le buste pagabili online.
 
-Per abilitare transazioni reali serviranno: prezzi e IVA per ciascun formato, disponibilità, quantità per confezione delle bustine da 5 g, costi/paesi di spedizione, politica resi, etichette finali conformi, privacy/cookie policy, condizioni di vendita e integrazione con un provider di pagamento certificato (ad esempio Stripe Checkout via backend). **Non incollare chiavi segrete di pagamento nel JavaScript del sito.**
+Il file `assets/pouch-checkout.js` accetta solo i quattro URL pubblici di pagamento. Se mancano o non superano i controlli di formato, il carrello mantiene il preordine via email per tutti i formati. Non inserire mai chiavi API nel repository.
+
+### Configurazione Stripe
+
+Usare un unico prezzo una tantum di 20 EUR per busta, con indirizzo di spedizione obbligatorio per i Paesi serviti. Applicare una sola tariffa per ordine. Configurare i vincoli in Stripe anche se il link viene aperto direttamente.
+
+| Link | Quantità sul checkout Stripe | Spedizione | Totale |
+| --- | --- | --- | --- |
+| 1 | Fissa a 1 | 20 € | 40 € |
+| 2 | Fissa a 2 | 20 € | 60 € |
+| 3 | Fissa a 3 | 20 € | 80 € |
+| 4 | Iniziale 4, minimo 4, massimo 99 | Gratuita | 20 € per busta |
+
+Verificare su Stripe il prodotto, i limiti di quantità, la tariffa e i totali prima di attivare i link. L’unico articolo acquistabile tramite ogni link è la busta da 200 g. La quantità del gruppo 4+ si modifica su Stripe. Inserire gli URL in ordine, aggiornare la versione dello script nelle nove pagine e verificare la pagina di pagamento ospitata per ogni link. Usare la conferma di Stripe per lo stato del pagamento. Il carrello locale non attesta l’incasso e non viene svuotato al semplice clic.
+
+Eseguire `node --test scripts/test-pouch-checkout.cjs` per controllare soglia, importi iniziali e validazione degli URL. I test usano dati simulati.
 
 ## Materiali e immagini
 
@@ -30,4 +45,4 @@ Per abilitare transazioni reali serviranno: prezzi e IVA per ciascun formato, di
 
 ## Avvertenze
 
-Le informazioni tecniche e i claim sui prodotti vanno rivisti con il responsabile regolatorio prima di usare il sito per vendite B2C. I prezzi non erano disponibili e pertanto non sono stati inventati. Immagini, quantità e condizioni devono essere approvate prima del go-live con checkout reale.
+Le informazioni tecniche e i claim sui prodotti vanno rivisti con il responsabile regolatorio prima di usare il sito per vendite B2C. Immagini, quantità e condizioni devono essere approvate prima del go-live con checkout reale.
