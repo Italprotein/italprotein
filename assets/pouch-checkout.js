@@ -3,10 +3,10 @@
 var proaminaPouchCheckout = (function () {
   'use strict';
   var links = {
-    1: '', // Fixed quantity, €20 shipping
-    2: '', // Fixed quantity, €20 shipping
-    3: '', // Fixed quantity, €20 shipping
-    4: ''  // Starts at 4, minimum 4, maximum 99, free shipping
+    1: 'https://buy.stripe.com/9B68wO6by2EmeXEa9ZaIM01', // Fixed quantity, €20 shipping
+    2: 'https://buy.stripe.com/bJebJ0bvS0we16Obe3aIM03', // Fixed quantity, €20 shipping
+    3: 'https://buy.stripe.com/dRm7sKdE0fr82aS6XNaIM00', // Fixed quantity, €20 shipping
+    4: 'https://buy.stripe.com/7sY4gyczWdj04j0be3aIM02'  // Starts at 4, minimum 4, maximum 99, free shipping
   };
   var unitPrice = 20;
   var freeFrom = 80;
