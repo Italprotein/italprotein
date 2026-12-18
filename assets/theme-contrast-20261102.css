@@ -74,14 +74,6 @@ body{background:#f0eee7}
 .trust-section :is(h2,h3,.section-kicker){color:#111410!important}
 .trust-section p,.trust-heading p,.trust-grid p{color:#353d2f!important}
 .trust-grid,.trust-grid article{border-color:#9fbd58!important}
-.payment-section{background:#1a1b19!important;color:#fff!important;border:0!important}
-.payment-section :is(h2,.section-kicker){color:#fff!important}
-.payment-section .payment-intro>p,.payment-section .payment-process p{color:#c9cdc4!important}
-.payment-section .payment-process{border-left-color:#d3fd65!important}
-.payment-section .payment-process>span{color:#d3fd65!important}
-.payment-section .bank-card{background:#eef1dd!important;color:#101410!important;border-color:#c9d0b0!important}
-.payment-section .bank-card *{color:#1b2117}
-.payment-section .bank-card button{border-color:#778c43!important}
 .editorial{background:#1b1c1a!important}
 .section#benefici{background:#e6e7d9!important}
 .usage{background:#d3fd65!important}
