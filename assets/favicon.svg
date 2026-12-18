@@ -1,13 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 210">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 34 34">
   <title>Italprotein</title>
-  <!-- The molecular O from the full Italprotein wordmark. -->
-  <g fill="#1b57ae">
-    <g fill="none" stroke="#1b57ae">
-      <path d="M104.5 71 149 99 146 154 101 178 57 151 60 94Z" stroke-width="11.5"/>
-      <path d="M104.5 71 114.8 15.5M57 151 33.8 172M146 154 180.2 193.5" stroke-width="8.5"/>
+  <!-- The site's butter and wine colours stay legible on both light and dark tabs. -->
+  <rect x="-1" y="-1" width="34" height="34" rx="7.5" fill="#ffe57a"/>
+  <g fill="#450e1a">
+    <g fill="none" stroke="#450e1a">
+      <path d="M16 9 23.9 13.2 23.5 20.9 15.4 25.1 8 20.5 8.5 12.7Z" stroke-width="3.4"/>
+      <path d="M16 9 17.1 4M8 20.5 4.7 24.6M23.5 20.9 27 27.1" stroke-width="2.8"/>
     </g>
-    <circle cx="114.8" cy="15.5" r="11.7"/>
-    <circle cx="33.8" cy="172" r="11.7"/>
-    <circle cx="180.2" cy="193.5" r="11.7"/>
+    <circle cx="17.1" cy="4" r="2.8"/>
+    <circle cx="4.7" cy="24.6" r="2.8"/>
+    <circle cx="27" cy="27.1" r="2.8"/>
   </g>
 </svg>
