@@ -36,7 +36,7 @@ function change(id,delta){var next=Math.max(0,Math.min(99,(cart[id]||0)+delta));
 function openCart(){lastFocus=document.activeElement;overlay.classList.add('open');drawer.classList.add('open');drawer.scrollTop=0;drawer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('closeCart').focus();render()}
 function closeCart(){overlay.classList.remove('open');drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 $('cartTrigger').addEventListener('click',openCart);$('closeCart').addEventListener('click',closeCart);overlay.addEventListener('click',closeCart);
-document.addEventListener('keydown',function(e){if(!drawer.classList.contains('open'))return;if(e.key==='Escape'){closeCart();return;}if(e.key==='Tab'){var focusable=Array.prototype.slice.call(drawer.querySelectorAll('button:not([disabled]):not([hidden]),input:not([disabled]),textarea:not([disabled])')).filter(function(el){return el.getClientRects().length});if(!focusable.length)return;var first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+document.addEventListener('keydown',function(e){if(!drawer.classList.contains('open'))return;if(e.key==='Escape'){closeCart();return;}if(e.key==='Tab'){var focusable=Array.prototype.slice.call(drawer.querySelectorAll('summary,button:not([disabled]):not([hidden]),input:not([disabled]),textarea:not([disabled])')).filter(function(el){return el.getClientRects().length});if(!focusable.length)return;var first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 document.querySelectorAll('[data-add]').forEach(function(el){el.addEventListener('click',function(){var id=el.getAttribute('data-add');if(!products[id])return;change(id,1);showToast(products[id][lang]+', '+words.added);openCart()})});
 var menu=$('menuToggle'),nav=$('navList');if(menu&&nav){menu.addEventListener('click',function(){var open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');})});}
 $('nameLabel').textContent=words.name;$('emailLabel').textContent=words.email;$('noteLabel').textContent=words.note;$('requestButton').textContent=words.send;$('requestNote').textContent=words.explain;
@@ -87,11 +87,38 @@ render();
   window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(updateProgress)}},{passive:true});
   updateProgress();
  }
- document.querySelectorAll('[data-copy]').forEach(function(button){button.addEventListener('click',function(){
-  var value=button.getAttribute('data-copy');var original=button.textContent;
-  function done(ok){button.textContent=ok?(lang==='it'?'Copiato ✓':'Copied ✓'):(lang==='it'?'Copia manualmente':'Copy manually');setTimeout(function(){button.textContent=original},1750)}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(function(){done(true)},function(){done(false)})}else{done(false)}
- });});
+ var resetCopy;
+ document.querySelectorAll('.account [data-copy]').forEach(function(button){
+  var label=button.textContent, resetTimer;
+  var code=button.previousElementSibling;
+  button.hidden=false;
+  button.addEventListener('click',async function(){
+   var copied=false;
+   try {
+    await navigator.clipboard.writeText(button.dataset.copy);
+    copied=true;
+   } catch (error) {
+    // Keep the visible number selected for manual copy if access is blocked.
+    var selection=window.getSelection();
+    selection.selectAllChildren(code);
+    try { copied=document.execCommand('copy'); } catch (ignored) {}
+    if(copied)selection.removeAllRanges();
+   }
+   if(resetCopy)resetCopy();
+   if(copied){
+    button.textContent=lang==='it'?'Copiato':'Copied';
+    $('notify').textContent=code.parentNode.previousElementSibling.textContent+' '+button.textContent.toLowerCase();
+    resetCopy=function(){
+     clearTimeout(resetTimer);
+     button.textContent=label;
+     resetCopy=null;
+    };
+    resetTimer=setTimeout(resetCopy,1800);
+   }else{
+    showToast(lang==='it'?'Copia il codice selezionato.':'Copy the selected code.');
+   }
+  });
+ });
 })();
 })();
 
