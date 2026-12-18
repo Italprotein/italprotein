@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proamina® Formulation Lab | Italprotein</title>
+<title>Proamina® Simulator | Italprotein</title>
 <meta name="author" content="Simone Coletta, Business Developer @ Italprotein">
 <meta property="og:site_name" content="Italprotein">
-<meta property="og:title" content="Proamina® Formulation Lab">
+<meta property="og:title" content="Proamina® Simulator">
 <meta property="og:description" content="Compare recipes, adjust your batch and explore the results with Proamina®.">
 <meta name="description" content="Explore and compare food formulations with Proamina®.">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="referrer" content="no-referrer">
@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="style.css?v=6">
 <style>#notice{max-width:440px;margin:36vh auto 0;padding:24px;text-align:center;text-wrap:balance;color:#525255}#notice strong:not([hidden]){display:block;color:#1b1b1d;font-size:23px;margin-bottom:12px;letter-spacing:-.04em}#notice a{display:block;margin-top:15px;color:#096848}</style>
 </head>
-<body><main id="main"><div id="notice" role="status"><strong hidden>Proamina® Formulation Lab</strong><span></span><noscript> Please enable JavaScript to continue.</noscript></div></main>
+<body><main id="main"><div id="notice" role="status"><strong hidden>Proamina® Simulator</strong><span></span><noscript> Please enable JavaScript to continue.</noscript></div></main>
 <dialog id="dialog" aria-labelledby="modalName"></dialog>
 <div id="toast" role="status"></div>
 <div id="printing"></div>
@@ -53,7 +53,7 @@ async function start(){
   const data=new Uint8Array(await response.arrayBuffer())
   return crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12),additionalData:bytes.encode(label)},key,data.subarray(12))
  }
- const {modules,media}=JSON.parse(new TextDecoder().decode(await read('26856bd7189189f1.bin','studio')))
+ const {modules,media}=JSON.parse(new TextDecoder().decode(await read('d08101b19b7240ca.bin','studio')))
  notice.previousElementSibling.hidden=false
  const photos=new Map()
  async function photo(id){
