@@ -18,47 +18,187 @@ var drawer=$('cartDrawer'),overlay=$('cartOverlay'),lastFocus=null,notifyTimer=n
 function euro(v){return '€'+v.toFixed(2).replace('.00','')}
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(cart));}catch(e){}}
 function count(){return Object.keys(cart).reduce(function(sum,id){return sum+cart[id]},0)}
-function total(){return Object.keys(cart).reduce(function(sum,id){return sum+(cart[id]*products[id].price)},0)}
 function showToast(msg){var el=$('notify');el.textContent=msg;el.classList.add('show');clearTimeout(notifyTimer);notifyTimer=setTimeout(function(){el.classList.remove('show')},1900)}
 function btn(text,cls,handler,aria){var b=document.createElement('button');b.type='button';b.className=cls;b.textContent=text;if(aria)b.setAttribute('aria-label',aria);b.addEventListener('click',handler);return b}
-function render(){
- var n=count();$('cartCount').textContent=n;$('drawerCount').textContent=n;
- var items=$('cartItems');items.replaceChildren();var ids=Object.keys(cart).filter(function(k){return cart[k]>0});
- if(!ids.length){var empty=document.createElement('div');empty.className='empty-cart';var h=document.createElement('strong');h.textContent=words.empty;var p=document.createElement('p');p.textContent=words.emptyHint;empty.append(h,p);items.append(empty);$('cartFoot').hidden=true;return;}
- $('cartFoot').hidden=false;
- ids.forEach(function(id){var product=products[id];var qtyValue=cart[id];var lineTotal=qtyValue*product.price;var item=document.createElement('div');item.className='cart-line';var info=document.createElement('div');var title=document.createElement('strong');title.textContent=product[lang];var meta=document.createElement('small');meta.textContent=words.priceNote+': '+euro(product.price)+', '+words.shipping+': '+(lang==='it'?product.shippingIt:product.shippingEn);var qty=document.createElement('div');qty.className='qty-row';qty.append(btn('−','',function(){change(id,-1)},lang==='it'?'Riduci quantità':'Decrease quantity'));var q=document.createElement('span');q.textContent=qtyValue;qty.append(q,btn('+','',function(){change(id,1)},lang==='it'?'Aumenta quantità':'Increase quantity'));var sub=document.createElement('div');sub.className='line-total';sub.textContent=words.subtotal+': '+euro(lineTotal);info.append(title,meta,qty,sub);var del=btn(words.remove,'delete-line',function(){delete cart[id];persist();render();});var thumb=document.createElement('img');
- thumb.className='line-photo';thumb.alt='';
- thumb.src='assets/img/'+['barattolo-limone','busta-mirtilli','bustine-moka'][id]+'.webp';
- item.append(thumb,info,del);items.append(item);});
- var totalBox=document.createElement('div'); totalBox.className='cart-total'; totalBox.innerHTML='<strong>'+words.estimatedTotal+':</strong><span>'+euro(total())+'</span>'; items.append(totalBox); var shippingHelp=document.createElement('p');shippingHelp.className='cart-shipping-note';shippingHelp.textContent=words.shippingFootnote;shippingHelp.style.cssText='font-size:12px;line-height:1.6;color:#66665e;margin:8px 0 0';items.append(shippingHelp);
+var checkout = window.proaminaPouchCheckout;
+var pouchId = '1';
+var it = lang === 'it';
+if (checkout) {
+  products[pouchId].price = checkout.unitPrice;
+  words.emptyHint = it ? 'Scegli un formato per aggiungerlo al carrello.' : 'Choose a pack to add it to your cart.';
+  words.estimatedTotal = it ? 'Subtotale preordine' : 'Preorder subtotal';
+  words.explain = it
+    ? 'Invia l’email per preordinare il barattolo o le bustine. Ti confermeremo disponibilità e totale prima del bonifico.'
+    : 'Send the email to preorder the jar or sachets. We’ll confirm availability and the total before you pay by bank transfer.';
+  document.querySelectorAll('[data-online-copy]').forEach(function (el) {
+    el.textContent = el.dataset.onlineCopy;
+  });
+  document.querySelectorAll('[data-add="1"]').forEach(function (el) {
+    if (el.classList.contains('round-buy')) {
+      el.setAttribute('aria-label', it ? 'Aggiungi al carrello · Busta 200 g, €20' : 'Add to cart · 200 g pouch, €20');
+    } else {
+      el.firstChild.nodeValue = it ? 'Aggiungi al carrello' : 'Add to cart';
+    }
+  });
 }
-function change(id,delta){var next=Math.max(0,Math.min(99,(cart[id]||0)+delta));if(next)cart[id]=next;else delete cart[id];persist();render();var counter=$('cartCount');if(counter){counter.classList.remove('bump');void counter.offsetWidth;counter.classList.add('bump')}}
+function isPouch(id) { return !!checkout && id === pouchId; }
+function preorderIds() {
+  return Object.keys(cart).filter(function (id) { return cart[id] > 0 && !isPouch(id); });
+}
+function preorderTotal() {
+  return preorderIds().reduce(function (sum, id) { return sum + cart[id] * products[id].price; }, 0);
+}
+function row(parent, label, value, css) {
+  var line = document.createElement('div');
+  line.className = css;
+  var key = document.createElement('strong');
+  var amount = document.createElement('span');
+  key.textContent = label;
+  amount.textContent = value;
+  line.append(key, amount);
+  parent.append(line);
+}
+function note(parent, text) {
+  var p = document.createElement('p');
+  p.className = 'cart-shipping-note';
+  p.textContent = text;
+  parent.append(p);
+}
+function heading(parent, text) {
+  var h = document.createElement('h3');
+  h.textContent = text;
+  parent.append(h);
+}
+function renderLine(parent, id, order) {
+  var product = products[id];
+  var quantity = order ? order.quantity : cart[id];
+  var item = document.createElement('div');
+  item.className = 'cart-line';
+  var info = document.createElement('div');
+  var title = document.createElement('strong');
+  title.textContent = product[lang];
+  var meta = document.createElement('small');
+  meta.textContent = order
+    ? euro(product.price) + (it ? ' a busta' : ' per pouch')
+    : words.priceNote + ': ' + euro(product.price) + ', ' + words.shipping + ': ' + (it ? product.shippingIt : product.shippingEn);
+  var qty = document.createElement('div');
+  qty.className = 'qty-row';
+  var minus = btn('−', '', function () { change(id, -1); }, it ? 'Riduci quantità' : 'Decrease quantity');
+  var plus = btn('+', '', function () { change(id, 1); }, it ? 'Aumenta quantità' : 'Increase quantity');
+  plus.disabled = order ? order.adjustable : quantity >= 99;
+  var q = document.createElement('span');
+  q.textContent = String(quantity) + (order && order.adjustable ? '+' : '');
+  qty.append(minus, q, plus);
+  info.append(title, meta, qty);
+  var sub = document.createElement('div');
+  sub.className = 'line-total';
+  sub.textContent = words.subtotal + ': ' + euro(quantity * product.price);
+  if (!order) info.append(sub);
+  var del = btn(words.remove, 'delete-line', function () { delete cart[id]; persist(); render(); });
+  var thumb = document.createElement('img');
+  thumb.className = 'line-photo';
+  thumb.alt = '';
+  thumb.src = 'assets/img/' + ['barattolo-limone', 'busta-mirtilli', 'bustine-moka'][id] + '.webp';
+  item.append(thumb, info, del);
+  parent.append(item);
+}
+function renderPurchase(items, mixed) {
+  var order = checkout.quote(cart[pouchId]);
+  if (!order) return;
+  var section = document.createElement('section');
+  section.className = 'pouch-checkout';
+  heading(section, it ? 'Acquisto online' : 'Online purchase');
+  renderLine(section, pouchId, order);
+  var from = order.adjustable ? (it ? 'Da ' : 'From ') : '';
+  row(section, it ? 'Buste da 200 g' : '200 g pouches', from + euro(order.subtotal), 'pouch-amount');
+  row(section, words.shipping, order.shipping ? euro(order.shipping) : (it ? 'Gratuita' : 'Free'), 'pouch-amount');
+  row(section, it ? 'Totale da pagare' : 'Payable now', from + euro(order.total), 'cart-total');
+  if (order.adjustable) {
+    var saved = cart[pouchId] > order.quantity ? (it ? 'Avevi selezionato ' + cart[pouchId] + ' buste. ' : 'You selected ' + cart[pouchId] + ' pouches. ') : '';
+    note(section, saved + (it
+      ? 'Su Stripe scegli la quantità finale, da 4 a 99 buste. Il totale parte da 80 € per 4 buste e aumenta di 20 € per ogni busta in più.'
+      : 'Choose your final quantity on Stripe, from 4 to 99 pouches. The total starts at €80 for 4, plus €20 per extra pouch.'));
+  } else if (order.quantity === 3) {
+    note(section, it ? 'Aggiungi la quarta busta. La spedizione diventa gratuita e il totale resta 80 €.' : 'Add a fourth pouch for free shipping. Your total stays at €80.');
+  } else {
+    note(section, it ? 'Spedizione gratuita da 80 € di buste da 200 g.' : 'Free shipping on €80 or more of 200 g pouches.');
+  }
+  if (mixed) note(section, it ? 'Il preordine qui sotto è separato e non viene addebitato.' : 'The preorder below is separate and won’t be charged.');
+  var pay = document.createElement('a');
+  pay.className = 'stripe-pay';
+  pay.href = order.url;
+  pay.rel = 'noreferrer';
+  pay.textContent = order.adjustable
+    ? (it ? 'Scegli la quantità su Stripe ↗' : 'Choose quantity on Stripe ↗')
+    : (it ? 'Paga ' + euro(order.total) + ' con Stripe ↗' : 'Pay ' + euro(order.total) + ' with Stripe ↗');
+  section.append(pay);
+  items.append(section);
+}
+function render() {
+  var n = count();
+  $('cartCount').textContent = n;
+  $('drawerCount').textContent = n;
+  var items = $('cartItems');
+  items.replaceChildren();
+  var ids = preorderIds();
+  $('cartFoot').hidden = !ids.length;
+  if (!n) {
+    var empty = document.createElement('div');
+    empty.className = 'empty-cart';
+    var h = document.createElement('strong');
+    h.textContent = words.empty;
+    var p = document.createElement('p');
+    p.textContent = words.emptyHint;
+    empty.append(h, p);
+    items.append(empty);
+    return;
+  }
+  if (checkout && cart[pouchId]) renderPurchase(items, ids.length > 0);
+  if (!ids.length) return;
+  if (checkout) heading(items, it ? 'Preordine via email' : 'Preorder by email');
+  ids.forEach(function (id) { renderLine(items, id, null); });
+  row(items, words.estimatedTotal, euro(preorderTotal()), 'cart-total');
+  note(items, words.shippingFootnote);
+}
+function change(id, delta) {
+  var cap = isPouch(id) ? checkout.firstFreeQty : 99;
+  var next = Math.max(0, Math.min(cap, Math.min(cart[id] || 0, cap) + delta));
+  if (next) cart[id] = next;
+  else delete cart[id];
+  persist();
+  render();
+  var counter = $('cartCount');
+  if (counter) { counter.classList.remove('bump'); void counter.offsetWidth; counter.classList.add('bump'); }
+}
 function openCart(){lastFocus=document.activeElement;overlay.classList.add('open');drawer.classList.add('open');drawer.scrollTop=0;drawer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';$('closeCart').focus();render()}
 function closeCart(){overlay.classList.remove('open');drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 $('cartTrigger').addEventListener('click',openCart);$('closeCart').addEventListener('click',closeCart);overlay.addEventListener('click',closeCart);
-document.addEventListener('keydown',function(e){if(!drawer.classList.contains('open'))return;if(e.key==='Escape'){closeCart();return;}if(e.key==='Tab'){var focusable=Array.prototype.slice.call(drawer.querySelectorAll('summary,button:not([disabled]):not([hidden]),input:not([disabled]),textarea:not([disabled])')).filter(function(el){return el.getClientRects().length});if(!focusable.length)return;var first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
-document.querySelectorAll('[data-add]').forEach(function(el){el.addEventListener('click',function(){var id=el.getAttribute('data-add');if(!products[id])return;change(id,1);showToast(products[id][lang]+', '+words.added);openCart()})});
+document.addEventListener('keydown',function(e){if(!drawer.classList.contains('open'))return;if(e.key==='Escape'){closeCart();return;}if(e.key==='Tab'){var focusable=Array.prototype.slice.call(drawer.querySelectorAll('summary,a[href],button:not([disabled]):not([hidden]),input:not([disabled]),textarea:not([disabled])')).filter(function(el){return el.getClientRects().length});if(!focusable.length)return;var first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+document.querySelectorAll('[data-add]').forEach(function(el){el.addEventListener('click',function(){var id=el.getAttribute('data-add');if (!Object.hasOwn(products, id)) return;
+ var atLimit = isPouch(id) && cart[id] >= checkout.firstFreeQty;
+ if (!atLimit) change(id, 1);
+ var added = isPouch(id) ? (it ? 'Aggiunta al carrello' : 'Added to cart') : words.added;
+ showToast(atLimit ? (it ? 'Scegli la quantità finale su Stripe' : 'Choose the final quantity on Stripe') : products[id][lang] + ', ' + added);
+ openCart()})});
 var menu=$('menuToggle'),nav=$('navList');if(menu&&nav){menu.addEventListener('click',function(){var open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');})});}
 $('nameLabel').textContent=words.name;$('emailLabel').textContent=words.email;$('noteLabel').textContent=words.note;$('requestButton').textContent=words.send;$('requestNote').textContent=words.explain;
 $('requestForm').addEventListener('submit',function(e){
- e.preventDefault();var name=$('buyerName').value.trim(),email=$('buyerEmail').value.trim(),note=$('buyerNote').value.trim();
- if(!name||!$('buyerEmail').checkValidity()||!email){$('formError').textContent=words.required;return;}
- if(count()===0)return;$('formError').textContent='';
- var lines=[words.intro,''];
- Object.keys(cart).filter(function(id){return cart[id]>0}).forEach(function(id){var p=products[id]; lines.push('- '+p[lang]+' × '+cart[id]+' | '+euro(p.price)+' cad. | '+words.subtotal+': '+euro(cart[id]*p.price)+' | '+words.shipping+': '+(lang==='it'?p.shippingIt:p.shippingEn));});
- lines.push('',words.estimatedTotal+': '+euro(total()),words.shippingFootnote,'',words.fieldName+': '+name,words.fieldEmail+': '+email);if(note)lines.push(words.fieldNotes+': '+note);lines.push('',words.closing);
- var mailto='mailto:ad@italprotein.com?subject='+encodeURIComponent(words.subject)+'&body='+encodeURIComponent(lines.join('\n'));
- window.location.href=mailto;
+ e.preventDefault();
+ if (!preorderIds().length) return;
+ var name = $('buyerName').value.trim(), email = $('buyerEmail').value.trim();
+ if (!name || !$('buyerEmail').checkValidity() || !email) { $('formError').textContent = words.required; return; }
+ $('formError').textContent = '';
+ window.location.href = 'mailto:ad@italprotein.com?subject=' + encodeURIComponent(words.subject) + '&body=' + encodeURIComponent(buildSummary());
  showToast(words.fallback);
 });
 // Shared preorder summary for email and copy-to-clipboard fallback.
 function buildSummary(){
  var name=$('buyerName').value.trim(),email=$('buyerEmail').value.trim(),note=$('buyerNote').value.trim();
  var lines=[words.intro,''];
- Object.keys(cart).filter(function(id){return cart[id]>0}).forEach(function(id){
-  var p=products[id];lines.push('- '+p[lang]+' × '+cart[id]+' | '+euro(p.price)+' cad. | '+words.subtotal+': '+euro(cart[id]*p.price)+' | '+words.shipping+': '+(lang==='it'?p.shippingIt:p.shippingEn));
+ preorderIds().forEach(function(id){
+  var p=products[id];lines.push('- '+p[lang]+' × '+cart[id]+' | '+euro(p.price)+(it?' cad. | ':' each | ')+words.subtotal+': '+euro(cart[id]*p.price)+' | '+words.shipping+': '+(lang==='it'?p.shippingIt:p.shippingEn));
  });
- lines.push('',words.estimatedTotal+': '+euro(total()),words.shippingFootnote);
+ lines.push('',words.estimatedTotal+': '+euro(preorderTotal()),words.shippingFootnote);
  if(name)lines.push('',words.fieldName+': '+name);
  if(email)lines.push(words.fieldEmail+': '+email);
  if(note)lines.push(words.fieldNotes+': '+note);
@@ -67,7 +207,7 @@ function buildSummary(){
 }
 var copyPreorderBtn=$('copyPreorderBtn');
 if(copyPreorderBtn){copyPreorderBtn.addEventListener('click',function(){
- if(count()===0){showToast(words.emptyHint);return;}
+ if(!preorderIds().length){showToast(words.emptyHint);return;}
  var value=buildSummary();var fallback=function(){
   var textarea=document.createElement('textarea');textarea.value=value;textarea.style.position='fixed';textarea.style.opacity='0';
   document.body.appendChild(textarea);textarea.select();try{document.execCommand('copy');showToast(lang==='it'?'Riepilogo copiato':'Summary copied')}catch(e){showToast(words.fallback)}textarea.remove();
@@ -132,11 +272,22 @@ render();
  var dock=document.getElementById('mobilePreorderDock');
  var dockAction=document.getElementById('dockAction');
  var activeId=0;
+ var dockCaption = dock && dock.querySelector('small');
+ var defaultCaption = dockCaption && dockCaption.textContent;
+ var defaultAction = action && action.firstChild.nodeValue;
+ var defaultDock = dockAction && dockAction.textContent;
+ if (window.proaminaPouchCheckout) {
+   labels[1][2] = lang === 'it' ? 'Spedizione €20, gratuita da €80' : '€20 shipping, free from €80';
+ }
  var fixedId=dock&&dock.hasAttribute('data-dock-product')?Number(dock.getAttribute('data-dock-product')):null;
  var detailPage=Number.isInteger(fixedId)&&fixedId>=0&&fixedId<=2;
  function setSelection(id){
   if(!Number.isInteger(id)||id<0||id>2)return;
   activeId=id;
+  var online = window.proaminaPouchCheckout && id === 1;
+  if (action) action.firstChild.nodeValue = online ? (lang === 'it' ? 'Aggiungi al carrello' : 'Add to cart') : defaultAction;
+  if (dockCaption) dockCaption.textContent = online ? (lang === 'it' ? 'Pagamento con Stripe' : 'Pay with Stripe') : defaultCaption;
+  if (dockAction) dockAction.textContent = online ? (lang === 'it' ? 'Aggiungi' : 'Add to cart') : defaultDock;
   cards.forEach(function(c){var selected=Number(c.getAttribute('data-select-product'))===id;c.setAttribute('aria-pressed',String(selected));c.classList.toggle('is-selected',selected)});
   var text=document.getElementById('selectedFormatLabel');if(text)text.textContent=labels[id][0]+', '+labels[id][1];
   var ship=document.getElementById('selectedFormatShipping');if(ship)ship.textContent=labels[id][2];
