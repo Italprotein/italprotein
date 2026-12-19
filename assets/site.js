@@ -41,6 +41,16 @@ if (checkout) {
     }
   });
 }
+// Explicit four-pouch shortcut. Preserve preorders and never multiply a saved basket.
+var fourPouches = $('fourPouches');
+if (checkout && fourPouches) {
+  fourPouches.hidden = false;
+  fourPouches.addEventListener('click', function () {
+    var missing = checkout.firstFreeQty - (cart[pouchId] || 0);
+    if (missing > 0) change(pouchId, missing);
+    openCart();
+  });
+}
 function isPouch(id) { return !!checkout && id === pouchId; }
 function preorderIds() {
   return Object.keys(cart).filter(function (id) { return cart[id] > 0 && !isPouch(id); });

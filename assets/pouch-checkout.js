@@ -18,13 +18,34 @@ var proaminaPouchCheckout = (function () {
     return /^https:\/\/buy\.stripe\.com\/(?!test_)[A-Za-z0-9]{12,}$/.test(url);
   })) return null;
 
+  // The reference is a fixed campaign label, never a customer identifier.
+  // Limit attribution to the current page. No cookies or raw query data.
+  function campaignSuffix() {
+    if (typeof window === 'undefined' || !window.location.search || typeof URLSearchParams === 'undefined') return '';
+    var params = new URLSearchParams(window.location.search);
+    if (params.get('utm_campaign') !== 'due_bicchieri') return '';
+    var key = [params.get('utm_source'), params.get('utm_medium'), params.get('utm_content')].join('/');
+    var sources = {
+      'italprotein/owned/home': 'home_it',
+      'italprotein/owned/home_en': 'home_en',
+      'italprotein/owned/shop': 'shop',
+      'instagram/organic_social/bio': 'ig_bio',
+      'instagram/organic_social/storia': 'ig_storia',
+      'facebook/organic_social/prova': 'fb_prova',
+      'facebook/organic_social/quattro': 'fb_quattro',
+      'whatsapp/referral/quattro': 'wa_quattro'
+    };
+    return Object.hasOwn(sources, key) ? '?client_reference_id=b2c200_' + sources[key] : '';
+  }
+  var campaign = campaignSuffix();
+
   function quote(quantity) {
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) return null;
     var group = Math.min(quantity, firstFreeQty);
     var subtotal = group * unitPrice;
     var shipping = subtotal >= freeFrom ? 0 : shippingFee;
     return {
-      url: links[group],
+      url: links[group] + campaign,
       adjustable: group === firstFreeQty,
       quantity: group,
       subtotal: subtotal,
