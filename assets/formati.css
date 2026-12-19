@@ -647,3 +647,11 @@ body #cartDrawer #copyPreorderBtn{background:transparent;color:var(--wine);borde
   #cartDrawer .cart-line{grid-template-columns:auto minmax(0,1fr)}
   #cartDrawer .cart-line .delete-line{position:static;grid-column:2;justify-self:start;min-height:36px;margin-top:-8px}
 }
+
+/* 200 g taste test and optional four-pouch cart shortcut */
+#main .pack-buy .taste-test {color:inherit;text-decoration:underline;text-underline-offset:.18em}
+#main .pack-buy .pouch-options {display:flex;flex-wrap:wrap;gap:12px}
+#main .pack-buy .pouch-options .pill {gap:12px;padding:1em 1.15em}
+#main #fourPouches[hidden] {display:none}
+#main #fourPouches {border:1.5px solid var(--butter);color:var(--butter);background:transparent}
+#main #fourPouches:hover {background:var(--butter);color:var(--wine)}
