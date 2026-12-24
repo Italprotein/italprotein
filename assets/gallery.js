@@ -3,21 +3,21 @@
   'use strict';
   const en = document.documentElement.lang === 'en';
   const jarAlt = en ? 'Proamina® 1 kg jar with a cherry-red lid and breakfast illustrations' : 'Barattolo Proamina® da 1 kg con tappo amarena e illustrazione della colazione';
-  const boxAlt = en ? 'Open Proamina® display box with 100 square 5 g sachets' : 'Scatola espositore Proamina® aperta sul davanti con 100 bustine quadrate da 5 g';
+  const boxAlt = en ? 'Proamina® carton with 100 square 5 g sachets, closed and opened for display' : 'Scatola Proamina® da 100 bustine quadrate da 5 g, chiusa e aperta come espositore';
   for (const photo of document.querySelectorAll('.pack-photo, .stand-photo')) {
     if (photo.src.endsWith('/barattolo-limone.webp')) photo.alt = jarAlt;
     if (photo.src.endsWith('/bustine-moka.webp')) photo.alt = boxAlt;
   }
-  const caddyAlt = en ? 'Cherry-red Proamina® holder with square 5 g sachets on a café counter' : 'Portabustine Proamina® color amarena con bustine quadrate da 5 g al banco di un bar';
-  const caddy = `<img src="assets/img/proamina-banco.webp" width="1122" height="1402" alt="${caddyAlt}" loading="lazy" decoding="async">`;
-  const note = en ? 'The box of 100 square sachets opens at the front for countertop display. The reusable holder pictured here is in development and is not included in the preorder.' : 'La scatola da 100 bustine quadrate si apre sul davanti e diventa un espositore. Il portabustine rigido in foto è in sviluppo e non è incluso nel preordine.';
+  const counterPhotoAlt = en ? 'Open Proamina® cardboard carton with square 5 g sachets on a café counter' : 'Scatola in cartoncino Proamina® aperta sul banco di un bar con le bustine quadrate da 5 g';
+  const counterPhoto = `<img src="assets/img/proamina-banco.webp" width="1122" height="1402" alt="${counterPhotoAlt}" loading="lazy" decoding="async">`;
+  const note = en ? 'Tear along the perforations at the front and lift off the top. The carton is ready for the counter, with all 100 sachets within easy reach.' : 'Stacca la parte pretagliata sul davanti e solleva il coperchio. La scatola è già pronta per il banco, con le 100 bustine a portata di mano.';
   const recipes = document.querySelector('#main .recipes');
   if (recipes && !document.getElementById('anteprima')) {
     recipes.insertAdjacentHTML('beforebegin', `
       <section class="ip-preview" id="anteprima" aria-labelledby="ip-preview-title">
         <h2 id="ip-preview-title" class="visually">${en ? 'In development' : 'Progetti in sviluppo'}</h2>
         <article class="ip-counter">
-          ${caddy}
+          ${counterPhoto}
           <div>
             <h3>${en ? 'At the counter.' : 'Al banco.'}</h3>
             <p>${note}</p>
@@ -37,12 +37,12 @@
   }
   const introCopy = document.querySelector('.pack-intro.tone-2 .pack-buy > p');
   if (introCopy) {
-    introCopy.textContent = en ? 'The box opens at the front to make a countertop display. It holds 100 square sachets, each containing 5 g of Proamina®.' : 'La scatola si apre sul davanti e diventa un espositore da banco. Il prezzo comprende 100 bustine quadrate da 5 g.';
+    introCopy.textContent = en ? 'The cardboard box opens at the front and doubles as a countertop display. Each box contains 100 square 5 g sachets of Proamina®.' : 'La scatola in cartone si apre sul davanti e diventa un espositore da banco. Contiene 100 bustine quadrate da 5 g di Proamina®.';
   }
   const info = document.querySelector('#informazioni.spec');
   if (info && document.querySelector('.pack-intro.tone-2') && !info.classList.contains('ip-bar-info')) {
     info.classList.add('ip-bar-info');
-    info.firstElementChild.insertAdjacentHTML('beforeend', `<figure>${caddy}<figcaption>${note}</figcaption></figure>`);
+    info.firstElementChild.insertAdjacentHTML('beforeend', `<figure>${counterPhoto}<figcaption>${note}</figcaption></figure>`);
   }
 })();
 
