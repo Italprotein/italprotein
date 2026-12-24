@@ -664,3 +664,15 @@ body #cartDrawer #copyPreorderBtn{background:transparent;color:var(--wine);borde
   #main .ip-preview h3{font-size:clamp(40px,11vw,74px)}
   .ip-bar-info figure{max-width:none}
 }
+
+/* Keep the folded header and the front opening visible in the product photo. */
+.pack-intro.tone-2 .pack-stage{width:100%;height:auto;aspect-ratio:1122/1402;align-self:center}
+.pack-intro.tone-2 .stand-photo{object-fit:contain}
+@media(min-width:741px){
+  #main .pack-intro.tone-2{grid-template-columns:minmax(0,1fr) min(51%,880px);min-height:0}
+  .pack-intro.tone-2 .pack-stage:after{background:linear-gradient(90deg,var(--tone),transparent 6%)}
+}
+@media(max-width:740px){
+  .pack-intro.tone-2 .pack-stage small{bottom:10px;top:auto;right:10px}
+  .pack-intro.tone-2 .pack-stage:after{background:linear-gradient(transparent 92%,var(--tone))}
+}

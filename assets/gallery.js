@@ -3,14 +3,14 @@
   'use strict';
   const en = document.documentElement.lang === 'en';
   const jarAlt = en ? 'Proamina® 1 kg jar with a cherry-red lid and breakfast illustrations' : 'Barattolo Proamina® da 1 kg con tappo amarena e illustrazione della colazione';
-  const boxAlt = en ? 'Proamina® box of 100 × 5 g sachets with two individual sticks' : 'Scatola Proamina® da 100 bustine da 5 g con due bustine singole';
+  const boxAlt = en ? 'Open Proamina® display box with 100 square 5 g sachets' : 'Scatola espositore Proamina® aperta sul davanti con 100 bustine quadrate da 5 g';
   for (const photo of document.querySelectorAll('.pack-photo, .stand-photo')) {
     if (photo.src.endsWith('/barattolo-limone.webp')) photo.alt = jarAlt;
     if (photo.src.endsWith('/bustine-moka.webp')) photo.alt = boxAlt;
   }
-  const caddyAlt = en ? 'Cherry-red Proamina® counter display with three rows of sachets at a café' : 'Portabustine Proamina® color amarena con tre file di bustine al banco di un bar';
+  const caddyAlt = en ? 'Cherry-red Proamina® holder with square 5 g sachets on a café counter' : 'Portabustine Proamina® color amarena con bustine quadrate da 5 g al banco di un bar';
   const caddy = `<img src="assets/img/proamina-banco.webp" width="1122" height="1402" alt="${caddyAlt}" loading="lazy" decoding="async">`;
-  const note = en ? 'The counter display is in development. The preorder covers only the box of 100 × 5 g sachets.' : 'Il portabustine è in sviluppo. Il preordine comprende solo la scatola da 100 bustine da 5 g.';
+  const note = en ? 'The box of 100 square sachets opens at the front for countertop display. The reusable holder pictured here is in development and is not included in the preorder.' : 'La scatola da 100 bustine quadrate si apre sul davanti e diventa un espositore. Il portabustine rigido in foto è in sviluppo e non è incluso nel preordine.';
   const recipes = document.querySelector('#main .recipes');
   if (recipes && !document.getElementById('anteprima')) {
     recipes.insertAdjacentHTML('beforebegin', `
@@ -26,14 +26,18 @@
         </article>
         <article class="ip-spread">
           <img src="assets/img/nocciola-200g.webp" width="1122" height="1402" loading="lazy" decoding="async"
-            alt="${en ? 'Nocciola hazelnut spread with Proamina® in a 200 g glass jar with a blue lid' : 'Vasetto in vetro da 200 g di crema Nocciola con Proamina® e tappo blu'}">
+            alt="${en ? 'Nocciola 200 g jar prototype with a target of 50% protein on the label' : 'Prototipo del vasetto di Nocciola da 200 g con l’obiettivo del 50% di proteine in etichetta'}">
           <div>
             <h3>Nocciola.</h3>
-            <p>${en ? 'We’re developing a hazelnut spread with Proamina® in a 200 g glass jar.' : 'Stiamo lavorando a una crema spalmabile alla nocciola con Proamina® in vasetto da 200 g.'}</p>
+            <p>${en ? 'We’re developing a hazelnut spread with Proamina® in a 200 g jar. Our target is 50% protein. We’ll check the final recipe to confirm the actual content.' : 'Crema alla nocciola con Proamina® in vasetto da 200 g. Puntiamo al 50% di proteine. Verificheremo il contenuto effettivo sulla ricetta finale.'}</p>
             <small>${en ? 'Preview · Not yet for sale' : 'Anteprima · Non ancora in vendita'}</small>
           </div>
         </article>
       </section>`);
+  }
+  const introCopy = document.querySelector('.pack-intro.tone-2 .pack-buy > p');
+  if (introCopy) {
+    introCopy.textContent = en ? 'The box opens at the front to make a countertop display. It holds 100 square sachets, each containing 5 g of Proamina®.' : 'La scatola si apre sul davanti e diventa un espositore da banco. Il prezzo comprende 100 bustine quadrate da 5 g.';
   }
   const info = document.querySelector('#informazioni.spec');
   if (info && document.querySelector('.pack-intro.tone-2') && !info.classList.contains('ip-bar-info')) {
