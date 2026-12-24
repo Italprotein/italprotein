@@ -3,14 +3,14 @@
   'use strict';
   const en = document.documentElement.lang === 'en';
   const jarAlt = en ? 'Proamina® 1 kg jar with a cherry-red lid and breakfast illustrations' : 'Barattolo Proamina® da 1 kg con tappo amarena e illustrazione della colazione';
-  const boxAlt = en ? 'Proamina® carton with 100 square 5 g sachets, closed and opened for display' : 'Scatola Proamina® da 100 bustine quadrate da 5 g, chiusa e aperta come espositore';
+  const boxAlt = en ? 'Upright Proamina® carton with square 5 g sachets in the fold-out tray at the bottom' : 'Scatola verticale Proamina® con bustine quadrate da 5 g nello sportellino aperto alla base';
   for (const photo of document.querySelectorAll('.pack-photo, .stand-photo')) {
     if (photo.src.endsWith('/barattolo-limone.webp')) photo.alt = jarAlt;
     if (photo.src.endsWith('/bustine-moka.webp')) photo.alt = boxAlt;
   }
-  const counterPhotoAlt = en ? 'Open Proamina® cardboard carton with square 5 g sachets on a café counter' : 'Scatola in cartoncino Proamina® aperta sul banco di un bar con le bustine quadrate da 5 g';
+  const counterPhotoAlt = en ? 'Proamina® carton on a café counter, with sachets dispensed through the lower front flap' : 'Dispenser in cartone Proamina® sul banco del bar con le bustine nello sportellino inferiore';
   const counterPhoto = `<img src="assets/img/proamina-banco.webp" width="1122" height="1402" alt="${counterPhotoAlt}" loading="lazy" decoding="async">`;
-  const note = en ? 'Tear along the perforations at the front and lift off the top. The carton is ready for the counter, with all 100 sachets within easy reach.' : 'Stacca la parte pretagliata sul davanti e solleva il coperchio. La scatola è già pronta per il banco, con le 100 bustine a portata di mano.';
+  const note = en ? 'Pull the lower flap towards you to form a tray. As you take a sachet, the next one slides down. The top stays closed.' : 'Tira verso di te lo sportellino in basso per formare una vaschetta. Man mano che prendi le bustine, le altre scendono. Il coperchio resta chiuso.';
   const recipes = document.querySelector('#main .recipes');
   if (recipes && !document.getElementById('anteprima')) {
     recipes.insertAdjacentHTML('beforebegin', `
@@ -37,7 +37,7 @@
   }
   const introCopy = document.querySelector('.pack-intro.tone-2 .pack-buy > p');
   if (introCopy) {
-    introCopy.textContent = en ? 'The cardboard box opens at the front and doubles as a countertop display. Each box contains 100 square 5 g sachets of Proamina®.' : 'La scatola in cartone si apre sul davanti e diventa un espositore da banco. Contiene 100 bustine quadrate da 5 g di Proamina®.';
+    introCopy.textContent = en ? 'Each carton holds 100 square 5 g sachets of Proamina®. The lower front flap folds out to turn the carton into a countertop dispenser.' : 'La scatola contiene 100 bustine quadrate da 5 g di Proamina®. Basta aprire lo sportellino alla base per usarla come dispenser da banco.';
   }
   const info = document.querySelector('#informazioni.spec');
   if (info && document.querySelector('.pack-intro.tone-2') && !info.classList.contains('ip-bar-info')) {

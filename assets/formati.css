@@ -676,3 +676,16 @@ body #cartDrawer #copyPreorderBtn{background:transparent;color:var(--wine);borde
   .pack-intro.tone-2 .pack-stage small{bottom:10px;top:auto;right:10px}
   .pack-intro.tone-2 .pack-stage:after{background:linear-gradient(transparent 92%,var(--tone))}
 }
+
+/* Leave room for the dispensing flap above the card title, including on phones. */
+#main .packshot.tone-2 .pack-image{
+  position:relative;inset:auto;z-index:0;flex:1 1 auto;min-height:0;overflow:hidden;
+  background:linear-gradient(105deg,#f6dfc1,#cca482)
+}
+#main .packshot.tone-2 .pack-photo{
+  inset:0;width:100%;height:100%;object-fit:contain;object-position:center;transform:none;
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)
+}
+#main .packshot.tone-2 .pack-image:after{
+  background:linear-gradient(transparent 84%,var(--tone) 99.8%)
+}
