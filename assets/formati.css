@@ -647,3 +647,20 @@ body #cartDrawer #copyPreorderBtn{background:transparent;color:var(--wine);borde
   #cartDrawer .cart-line{grid-template-columns:auto minmax(0,1fr)}
   #cartDrawer .cart-line .delete-line{position:static;grid-column:2;justify-self:start;min-height:36px;margin-top:-8px}
 }
+
+/* Packaging previews are separate from the three orderable formats. */
+.ip-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3.6vw,84px);padding:var(--room) clamp(32px,10vw,230px);background:var(--cream)}
+.ip-preview article{display:flex;flex-direction:column;min-width:0;color:var(--wine)}
+.ip-preview .ip-spread{color:var(--royal)}
+.ip-preview img,.ip-bar-info figure img{display:block;width:100%;height:auto;aspect-ratio:1122/1402}
+.ip-preview article>div{display:flex;flex:1;flex-direction:column;align-items:flex-start}
+#main .ip-preview h3{color:inherit;margin:.44em 0 .18em -.037em;font-size:clamp(36px,4.8vw,104px);font-weight:800;line-height:1;letter-spacing:-.055em}
+#main .ip-preview p{color:inherit;margin:0 0 1em;max-width:40ch;font:500 var(--body)/1.4 var(--copy);letter-spacing:-.015em}
+#main .ip-preview :is(small,.ink-link){margin-top:auto;color:inherit;font:650 clamp(15px,1.12vw,21px)/1.5 var(--copy)}
+.ip-bar-info figure{margin:1.5rem 0 0;max-width:23rem}
+.ip-bar-info figcaption{margin-top:.8rem;font:500 1rem/1.45 var(--copy);color:var(--wine)}
+@media(max-width:740px){
+  .ip-preview{grid-template-columns:1fr;padding:var(--room) var(--rail);gap:3rem}
+  #main .ip-preview h3{font-size:clamp(40px,11vw,74px)}
+  .ip-bar-info figure{max-width:none}
+}
