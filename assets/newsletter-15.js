@@ -10,9 +10,9 @@
   const to = 'ad@italprotein.com';
   const list = byId('ip15-join'), addr = byId('ip15-email'), check = byId('ip15-ok');
   const use = byId('ip15-use'), order = byId('ip15-order'), code = byId('ip15-code');
-  const data = [0,1,2].map(n => byId('ip15-q'+n));
-  const names = [t('Barattolo 1 kg','1 kg jar'), t('Busta 200 g','200 g pouch'),t('100 bustine da 5 g','100 × 5 g sachets')];
-  const prices = [5500,2000,3500];
+  const data = [0,1].map(n => byId('ip15-q'+n));
+  const names = [t('Barattolo 1 kg','1 kg jar'), t('Busta 200 g','200 g pouch')];
+  const prices = [5500,2000];
   const eur = cents => (cents/100).toLocaleString(en?'en-IE':'it-IT',{style:'currency',currency:'EUR'});
   const fmt = 'IP15-';
   function openMail(area, subject, body) {
@@ -56,11 +56,10 @@
     if (!valid) {total.textContent=t('Scegli almeno un prodotto.','Choose at least one product.');return null;}
     const amount = quantities.reduce((s,n,i)=>s+n*prices[i],0);
     const saving = Math.round(amount*15/100);
-    const delivery = quantities[2] ? null : (quantities[1]>0 && quantities[1]<4 ? 2000 : 0);
+    const delivery = (quantities[1]>0 && quantities[1]<4 ? 2000 : 0);
     const subtotal = amount-saving;
     const line = t('Prodotti ','Products ')+eur(amount)+' − '+eur(saving)+' = '+eur(subtotal)+'. ';
-    const note = delivery === null ? t('Spedizione da confermare.','Shipping to be confirmed.')
-       : delivery === 0 ? t('Spedizione inclusa.','Shipping included.')
+    const note = delivery === 0 ? t('Spedizione inclusa.','Shipping included.')
        : t('Spedizione ','Shipping ')+eur(delivery)+t('. Totale stimato ','. Estimated total ')+eur(subtotal+delivery)+'.';
     total.textContent = line+note;
     return quantities;
@@ -70,7 +69,7 @@
     let items = {};
     try {items=JSON.parse(localStorage.getItem('proamina-preorder-v3')||'{}')||{};} catch (_) {}
     const q=data.map((_,n) => Number.isInteger(items[n]) && items[n]>0 && items[n]<=99?items[n]:0);
-    if (!q.some(Boolean)) q[Number(order.dataset.product)] = 1;
+    if (!q.some(Boolean) && Number(order.dataset.product) >= 0 && Number(order.dataset.product) < data.length) q[Number(order.dataset.product)] = 1;
     data.forEach((input,n) => {input.value=String(q[n]);});
     quote();
   }

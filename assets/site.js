@@ -8,7 +8,6 @@ var words={
 var products={
  '0':{it:'Proamina® — Barattolo 1 kg',en:'Proamina® — 1 kg jar',price:55,shippingIt:'Inclusa',shippingEn:'Included'},
  '1':{it:'Proamina® — Busta richiudibile 200 g',en:'Proamina® — 200 g resealable pouch',price:20,shippingIt:'Esclusa',shippingEn:'Excluded'},
- '2':{it:'Proamina® — Confezione 100 bustine da 5 g',en:'Proamina® — Box of 100 sachets of 5 g',price:35,shippingIt:'Da confermare',shippingEn:'To be confirmed'}
 };
 var storageKey='proamina-preorder-v3';
 var cart={};
@@ -28,8 +27,8 @@ if (checkout) {
   words.emptyHint = it ? 'Scegli un formato per aggiungerlo al carrello.' : 'Choose a pack to add it to your cart.';
   words.estimatedTotal = it ? 'Subtotale preordine' : 'Preorder subtotal';
   words.explain = it
-    ? 'Invia l’email per preordinare il barattolo o le bustine. Ti confermeremo disponibilità e totale prima del bonifico.'
-    : 'Send the email to preorder the jar or sachets. We’ll confirm availability and the total before you pay by bank transfer.';
+    ? 'Invia l’email per preordinare il barattolo. Ti confermeremo disponibilità e totale prima del bonifico.'
+    : 'Send the email to preorder the jar. We’ll confirm availability and the total before you pay by bank transfer.';
   document.querySelectorAll('[data-online-copy]').forEach(function (el) {
     el.textContent = el.dataset.onlineCopy;
   });
@@ -98,7 +97,7 @@ function renderLine(parent, id, order) {
   var thumb = document.createElement('img');
   thumb.className = 'line-photo';
   thumb.alt = '';
-  thumb.src = 'assets/img/' + ['barattolo-limone', 'busta-mirtilli', 'bustine-moka'][id] + '.webp';
+  thumb.src = 'assets/img/' + ['barattolo-limone', 'busta-mirtilli'][id] + '.webp';
   item.append(thumb, info, del);
   parent.append(item);
 }
@@ -266,7 +265,7 @@ render();
 (function(){
  'use strict';
  var lang=document.body.dataset.lang==='en'?'en':'it';
- var labels=lang==='it'?[['Barattolo 1 kg','€55','Spedizione inclusa'],['Busta 200 g','€20','Spedizione esclusa'],['100 bustine da 5 g','€35','Spedizione da confermare']]:[['1 kg jar','€55','Shipping included'],['200 g pouch','€20','Shipping excluded'],['100 × 5 g sachets','€35','Shipping to be confirmed']];
+ var labels=lang==='it'?[['Barattolo 1 kg','€55','Spedizione inclusa'],['Busta 200 g','€20','Spedizione esclusa']]:[['1 kg jar','€55','Shipping included'],['200 g pouch','€20','Shipping excluded']];
  var cards=Array.prototype.slice.call(document.querySelectorAll('[data-select-product]'));
  var action=document.getElementById('quickAddButton');
  var dock=document.getElementById('mobilePreorderDock');
@@ -280,9 +279,9 @@ render();
    labels[1][2] = lang === 'it' ? 'Spedizione €20, gratuita da €80' : '€20 shipping, free from €80';
  }
  var fixedId=dock&&dock.hasAttribute('data-dock-product')?Number(dock.getAttribute('data-dock-product')):null;
- var detailPage=Number.isInteger(fixedId)&&fixedId>=0&&fixedId<=2;
+ var detailPage=Number.isInteger(fixedId)&&fixedId>=0&&fixedId<=1;
  function setSelection(id){
-  if(!Number.isInteger(id)||id<0||id>2)return;
+  if(!Number.isInteger(id)||id<0||id>1)return;
   activeId=id;
   var online = window.proaminaPouchCheckout && id === 1;
   if (action) action.firstChild.nodeValue = online ? (lang === 'it' ? 'Aggiungi al carrello' : 'Add to cart') : defaultAction;
